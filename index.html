@@ -29,6 +29,14 @@ main{padding-bottom:75px}
 .empty{color:#aaa;text-align:center;padding:25px}
 </style>
 </head>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://npwoxjgnmsnqritvzxfo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MWE9XvJIooDDaJdf4_64LA_eeJMs6f6";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+  
 <>
   <div id="installBox" style="display:none;text-align:center;padding:15px;">
   <button id="installBtn" style="background:#ff3030;color:white;padding:12px 20px;border:0;border-radius:10px;">
