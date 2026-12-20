@@ -208,5 +208,79 @@ document.getElementById("installBtn").addEventListener("click", async function()
   installPrompt = null;
 });
   </script>
-</body>
+<style>
+.auth-box {
+  background: #181818;
+  padding: 20px;
+  margin: 25px 10px;
+  border-radius: 15px;
+  color: white;
+  text-align: center;
+}
+.auth-box input {
+  width: 90%;
+  padding: 13px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: #303030;
+  color: white;
+}
+.auth-box button {
+  width: 95%;
+  padding: 13px;
+  margin: 7px 0;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+</style>
+
+<div class="auth-box">
+  <h2>VYRO Account</h2>
+  <p>Создать аккаунт / Войти</p>
+
+  <input id="authEmail" type="email"
+  placeholder="Email">
+
+  <input id="authPassword" type="password"
+  placeholder="Password">
+
+  <button onclick="signUp()">Регистрация</button>
+  <button onclick="signIn()">Войти</button>
+
+  <p id="authMessage"></p>
+</div>
+
+<script>
+async function signUp() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+  const msg = document.getElementById("authMessage");
+
+  const { error } = await supabase.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  msg.textContent = error ? error.message :
+    "Проверь почту для подтверждения регистрации!";
+}
+
+async function signIn() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+  const msg = document.getElementById("authMessage");
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  msg.textContent = error ? error.message :
+    "Ты успешно вошёл в VYRO!";
+}
+</script></body>
 </html>
