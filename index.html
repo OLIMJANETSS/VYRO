@@ -2,285 +2,187 @@
 <!DOCTYPE html>
 <html lang="tg">
 <head>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0b0b0b">
-<meta name="description" content="VYRO — Your world of videos">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
 <title>VYRO — Video Platform</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0b;color:white;font-family:Arial,sans-serif}
-header{height:65px;background:#151515;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#ff3030}
-.logo span{color:white}
-select{background:#252525;color:white;padding:9px;border:1px solid #444;border-radius:8px}
-.search{padding:15px}
-.search input{width:100%;padding:14px;background:#202020;border:1px solid #444;border-radius:25px;color:white;font-size:15px;outline:none}
-h2{margin:10px 15px 18px}
-.video{background:#191919;margin:14px;border-radius:12px;overflow:hidden}
-.video iframe{width:100%;height:210px;border:0}
-.video h3{font-size:16px;margin:12px}
-.video p{color:#aaa;margin:0 12px 14px;font-size:13px}
-nav{position:fixed;bottom:0;left:0;width:100%;height:65px;background:#171717;display:flex;justify-content:space-around;align-items:center;z-index:5}
-nav button{background:none;border:0;color:white;font-size:12px}
-nav span{display:block;font-size:21px;margin-bottom:3px}
-main{padding-bottom:75px}
-.empty{color:#aaa;text-align:center;padding:25px}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+header{height:65px;background:#151515;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;color:#ff2525}
+select,input,textarea{background:#252525;color:white;border:1px solid #383838;border-radius:9px;padding:12px}
+button{background:#e92335;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
+.search{padding:14px}
+.search input{width:100%}
+.hero{margin:12px;padding:22px;background:linear-gradient(120deg,#550000,#191919);border-radius:15px}
+.hero h1{font-size:30px;margin:5px 0}
+.hero p{color:#ddd}
+h2{font-size:19px;margin:20px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.video{background:#181818;border-radius:12px;overflow:hidden}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.info{padding:10px}
+.info h3{font-size:14px;margin:0 0 7px}
+.info p{font-size:12px;color:#aaa}
+.page{display:none;padding:12px}
+.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;width:100%;height:65px;background:#171717;display:flex;justify-content:space-around;align-items:center;z-index:10}
+nav button{background:none;color:white;font-size:11px;padding:5px}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+input,textarea{width:100%;margin:7px 0}
+.panel{background:#181818;padding:15px;border-radius:12px;margin:12px 0}
+.muted{color:#aaa;font-size:13px}
+.red{color:#ff3030}
 </style>
 </head>
-  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://npwoxjgnmsnqritvzxfo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_MWE9XvJIooDDaJdf4_64LA_eeJMs6f6";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-</script>
-  
-<>
-  <div id="installBox" style="display:none;text-align:center;padding:15px;">
-  <button id="installBtn" style="background:#ff3030;color:white;padding:12px 20px;border:0;border-radius:10px;">
-    📲 Насб кардани VYRO
-  </button>
-  </div>
+<body>
 
 <header>
-<div class="logo">▶ <span>VYRO</span></div>
-<select id="language" onchange="changeLanguage()">
-<option value="tg">🇹🇯</option>
-<option value="ru">🇷🇺</option>
-<option value="en">🇬🇧</option>
-</select>
+ <div class="logo">▶ VYRO</div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="tg">Тоҷикӣ</option>
+  <option value="ru">Русский</option>
+  <option value="en">English</option>
+ </select>
 </header>
 
-<main>
-  <section id="profilePage" style="display:none;padding:20px;text-align:center;">
+<main id="home" class="page active">
+ <div class="search">
+  <input id="search" placeholder="Ҷустуҷӯи видео ё канал..." oninput="searchVideos()">
+ </div>
 
-  <div style="font-size:75px;">👤</div>
+ <div class="hero">
+  <h1>Welcome to <span class="red">VYRO</span></h1>
+  <p>Дунёи видеоҳо, филмҳо ва мусиқӣ дар як ҷо.</p>
+  <button onclick="showPage('shorts')">Тамошои Shorts ▶</button>
+ </div>
 
-  <h2 id="userName">VYRO User</h2>
-
-  <p style="color:#aaa;">Хуш омадӣ ба профили худ!</p>
-
-  <div style="display:flex;justify-content:space-around;margin:25px 0;">
-    <div>
-      <h3>0</h3>
-      <p>Видеоҳо</p>
-    </div>
-    <div>
-      <h3>0</h3>
-      <p>Обуначиён</p>
-    </div>
-    <div>
-      <h3>0</h3>
-      <p>Обунаҳо</p>
-    </div>
+ <h2 id="newTitle">Видеоҳои нав</h2>
+ <div class="grid" id="videoGrid">
+  <div class="video" data-title="Сафари нав">
+   <img src="https://images.unsplash.com/photo-1500530850857-b586d89ba3ee?w=600" alt="Сафар">
+   <div class="info"><h3>Сафари нав</h3><p>VYRO Travel</p>
+   <button onclick="playVideo('i6uMvou3VYI')">▶ Тамошо</button></div>
   </div>
+  <div class="video" data-title="Филмҳо">
+   <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600" alt="Филм">
+   <div class="info"><h3>Филмҳо</h3><p>Movies</p></div>
+  </div>
+  <div class="video" data-title="Мультфильмҳо">
+   <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=600" alt="Мультфильм">
+   <div class="info"><h3>Мультфильмҳо</h3><p>Cartoons</p></div>
+  </div>
+  <div class="video" data-title="Мусиқӣ">
+   <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600" alt="Мусиқӣ">
+   <div class="info"><h3>Мусиқӣ</h3><p>Music</p></div>
+  </div>
+ </div>
 
-  <button onclick="editProfile()" style="background:#ff3030;color:white;padding:13px 25px;border:0;border-radius:10px;">
-    Таҳрири профил
-  </button>
-
-  </section>
-<div class="search">
-<input id="search" placeholder="Ҷустуҷӯи видео..." oninput="searchVideos()">
-</div>
-
-<h2 id="heading">🔥 Видеоҳои нав</h2>
-
-<div id="videoList">
-
-<div class="video">
-<iframe src="https://www.youtube.com/embed/i6uMvou3VYI" allowfullscreen></iframe>
-<h3>Видеои аввал</h3>
-<p>VYRO • Видео</p>
-</div>
-
-<div class="video">
-<div style="height:190px;background:#252525;display:grid;place-items:center;font-size:65px">🎮</div>
-<h3>Бозиҳо</h3>
-<p>VYRO • Games</p>
-</div>
-
-<div class="video">
-<div style="height:190px;background:#252525;display:grid;place-items:center;font-size:65px">🚀</div>
-<h3>Саёҳат</h3>
-<p>VYRO • Travel</p>
-</div>
-
-</div>
-<div id="empty" class="empty" style="display:none">Видео ёфт нашуд</div>
+ <h2>Тамошои видео</h2>
+ <div class="panel">
+  <iframe id="player" width="100%" height="210"
+   src="https://www.youtube.com/embed/i6uMvou3VYI"
+   allowfullscreen style="border:0;border-radius:10px"></iframe>
+ </div>
 </main>
 
+<section id="shorts" class="page">
+ <h2>Shorts</h2>
+ <div class="panel">
+  <p>Видеоҳои кӯтоҳи VYRO дар ин бахш ҷой мегиранд.</p>
+  <p class="muted">Пайваст кардани видеолентаи воқеӣ қадами сервериро талаб мекунад.</p>
+ </div>
+</section>
+
+<section id="music" class="page">
+ <h2>Мусиқӣ</h2>
+ <div class="panel">Бахши мусиқии VYRO</div>
+</section>
+
+<section id="trending" class="page">
+ <h2>🔥 Trending — Трендҳо</h2>
+ <div class="panel">Видеоҳои машҳур дар ин ҷо намоиш дода мешаванд.</div>
+</section>
+
+<section id="profile" class="page">
+ <h2>Профили ман</h2>
+ <div class="panel">
+  <input id="username" placeholder="Номи корбар">
+  <button onclick="saveName()">Сабт кардани ном</button>
+  <p id="profileName"></p>
+ </div>
+ <div class="panel">
+  <h3>Канали ман</h3>
+  <p class="muted">Видеоҳо ва маълумоти канал.</p>
+ </div>
+</section>
+
+<section id="upload" class="page">
+ <h2>Бор кардани видео</h2>
+ <div class="panel">
+  <p>Интихоби видео аз телефон:</p>
+  <input type="file" accept="video/*">
+  <input placeholder="Номи видео">
+  <textarea placeholder="Тавсифи видео"></textarea>
+  <p class="muted">Боркунии воқеӣ баъди пайваст кардани захираи серверӣ фаъол мешавад.</p>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Танзимот</h2>
+ <div class="panel">
+  <p>Забон, махфият, огоҳиномаҳо ва амнияти ҳисоб.</p>
+  <p class="muted">Танзимоти ҳисоб баъди пайвасти Supabase фаъол мешавад.</p>
+ </div>
+</section>
+
 <nav>
-<button onclick="showHome()"><span>⌂</span><b id="homeText">Асосӣ</b></button>
-<button onclick="showShorts()"><span>▶</span><b id="shortsText">Shorts</b></button>
-<button onclick="showMusic()"><span>♫</span><b id="musicText">Мусиқӣ</b></button>
-<button onclick="showProfile()"><span>●</span><b id="profileText">Профил</b></button>
+ <button onclick="showPage('home')"><span>⌂</span>Асосӣ</button>
+ <button onclick="showPage('shorts')"><span>▣</span>Shorts</button>
+ <button onclick="showPage('upload')"><span>＋</span>Боркунӣ</button>
+ <button onclick="showPage('trending')"><span>🔥</span>Тренд</button>
+ <button onclick="showPage('profile')"><span>◉</span>Профил</button>
 </nav>
 
 <script>
-let lang="tg";
-
-const words={
-tg:{heading:"🔥 Видеоҳои нав",search:"Ҷустуҷӯи видео...",home:"Асосӣ",shorts:"Shorts",music:"Мусиқӣ",profile:"Профил",empty:"Видео ёфт нашуд"},
-ru:{heading:"🔥 Новые видео",search:"Поиск видео...",home:"Главная",shorts:"Shorts",music:"Музыка",profile:"Профиль",empty:"Видео не найдено"},
-en:{heading:"🔥 New Videos",search:"Search videos...",home:"Home",shorts:"Shorts",music:"Music",profile:"Profile",empty:"No videos found"}
-};
-
-function changeLanguage(){
-lang=document.getElementById("language").value;
-let t=words[lang];
-document.getElementById("heading").innerText=t.heading;
-document.getElementById("search").placeholder=t.search;
-document.getElementById("homeText").innerText=t.home;
-document.getElementById("shortsText").innerText=t.shorts;
-document.getElementById("musicText").innerText=t.music;
-document.getElementById("profileText").innerText=t.profile;
-document.getElementById("empty").innerText=t.empty;
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
-
 function searchVideos(){
-let q=document.getElementById("search").value.toLowerCase();
-let videos=document.querySelectorAll(".video");
-let count=0;
-videos.forEach(v=>{
-let match=v.innerText.toLowerCase().includes(q);
-v.style.display=match?"block":"none";
-if(match)count++;
-});
-document.getElementById("empty").style.display=count?"none":"block";
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.video').forEach(v=>{
+  v.style.display=v.dataset.title.toLowerCase().includes(q)?'block':'none';
+ });
 }
-
-function showHome(){
-document.getElementById("heading").innerText=words[lang].heading;
-document.querySelectorAll(".video").forEach(v=>v.style.display="block");
-document.getElementById("empty").style.display="none";
+function playVideo(id){
+ document.getElementById('player').src='https://www.youtube.com/embed/'+id;
+ document.getElementById('player').scrollIntoView({behavior:'smooth'});
 }
-
-function showShorts(){
-alert("Shorts — дар марҳилаи сохтмон аст!");
+function saveName(){
+ let n=document.getElementById('username').value.trim();
+ if(!n)return;
+ localStorage.setItem('vyroName',n);
+ document.getElementById('profileName').textContent='Номи шумо: '+n;
 }
-function showMusic(){
-alert("Music — дар марҳилаи сохтмон аст!");
+let old=localStorage.getItem('vyroName');
+if(old){
+ document.getElementById('username').value=old;
+ document.getElementById('profileName').textContent='Номи шумо: '+old;
 }
-function showProfile(){
-  document.querySelector(".search").style.display="none";
-  document.getElementById("heading").style.display="none";
-  document.getElementById("videoList").style.display="none";
-  document.getElementById("empty").style.display="none";
-  document.getElementById("profilePage").style.display="block";
-}
-</script>
-<script>  function editProfile() {
-  let name = prompt("Номи худро навис:");
-
-  if (name && name.trim() !== "") {
-    document.getElementById("userName").innerText = name.trim();
-  }
+function changeLanguage(){
+ let l=document.getElementById('language').value;
+ document.getElementById('newTitle').textContent={
+ tg:'Видеоҳои нав',ru:'Новые видео',en:'New Videos'
+ }[l];
+ document.getElementById('search').placeholder={
+ tg:'Ҷустуҷӯи видео ё канал...',
+ ru:'Поиск видео или канала...',
+ en:'Search videos or channels...'
+ }[l];
 }
 </script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function() {
-        console.log("VYRO Service Worker фаъол шуд!");
-      })
-      .catch(function(error) {
-        console.log("Хато:", error);
-      });
-  });
-}
-  </script>
-  <script>
-let installPrompt;
-
-window.addEventListener("beforeinstallprompt", function(e) {
-  e.preventDefault();
-  installPrompt = e;
-  document.getElementById("installBox").style.display = "block";
-});
-
-document.getElementById("installBtn").addEventListener("click", async function() {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  installPrompt = null;
-});
-  </script>
-<style>
-.auth-box {
-  background: #181818;
-  padding: 20px;
-  margin: 25px 10px;
-  border-radius: 15px;
-  color: white;
-  text-align: center;
-}
-.auth-box input {
-  width: 90%;
-  padding: 13px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 8px;
-  background: #303030;
-  color: white;
-}
-.auth-box button {
-  width: 95%;
-  padding: 13px;
-  margin: 7px 0;
-  background: red;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
-</style>
-
-<div class="auth-box">
-  <h2>VYRO Account</h2>
-  <p>Создать аккаунт / Войти</p>
-
-  <input id="authEmail" type="email"
-  placeholder="Email">
-
-  <input id="authPassword" type="password"
-  placeholder="Password">
-
-  <button onclick="signUp()">Регистрация</button>
-  <button onclick="signIn()">Войти</button>
-
-  <p id="authMessage"></p>
-</div>
-
-<script>
-async function signUp() {
-  const email = document.getElementById("authEmail").value;
-  const password = document.getElementById("authPassword").value;
-  const msg = document.getElementById("authMessage");
-
-  const { error } = await supabase.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  msg.textContent = error ? error.message :
-    "Проверь почту для подтверждения регистрации!";
-}
-
-async function signIn() {
-  const email = document.getElementById("authEmail").value;
-  const password = document.getElementById("authPassword").value;
-  const msg = document.getElementById("authMessage");
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  msg.textContent = error ? error.message :
-    "Ты успешно вошёл в VYRO!";
-}
-</script></body>
+</body>
 </html>
