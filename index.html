@@ -188,6 +188,46 @@ function changeLanguage(){
 const SUPABASE_KEY = "sb_publishable_MWE9XvJIooDDaJdf4_64LA_eeJMs6f6";
  const { createClient } = window.supabase;
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function signUp() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password
+  });
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Сабти ном анҷом шуд! Email-ро тасдиқ кун.";
+}
+
+async function logIn() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Хуш омадӣ ба VYRO!";
+}
+
+async function logOut() {
+  const { error } = await supabase.auth.signOut();
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Аз аккаунт баромадӣ.";
+}
+ 
 </script>
+ 
+<div id="authBox" style="background:#181818;color:white;padding:20px;border-radius:15px;max-width:400px;margin:20px auto;">
+  <h2>VYRO — Welcome</h2>
+  <input id="authEmail" type="email" placeholder="Email" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <input id="authPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <button onclick="signUp()">Sign Up</button>
+  <button onclick="logIn()">Login</button>
+  <button onclick="logOut()">Logout</button>
+  <p id="authMessage"></p>
+</div>
+ 
 </body>
 </html>
