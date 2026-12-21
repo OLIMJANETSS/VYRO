@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="tg">
 <head>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
@@ -185,6 +186,8 @@ function changeLanguage(){
 }
  const SUPABASE_URL = "https://npwoxjgnmsnqritvzxfo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_MWE9XvJIooDDaJdf4_64LA_eeJMs6f6";
+ const { createClient } = window.supabase;
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
 </body>
 </html>
